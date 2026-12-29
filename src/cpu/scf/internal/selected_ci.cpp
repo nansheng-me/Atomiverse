@@ -291,6 +291,7 @@ void SelectedSpace::solve(double tolerance)
     const int limit = std::min(width, size);
     const int lwork = static_cast<int>(work.size());
     int k = 0;
+    bool completing = false;
     double previous = 0;
     for (int iteration = 0; iteration < options.max_iter(); ++iteration)
     {
@@ -307,27 +308,57 @@ void SelectedSpace::solve(double tolerance)
         const int m = k + 1;
         cblas_dgemv(CblasColMajor, CblasTrans, size, m, 1., basis.data(), size, hv, 1, 0.,
                     projected.data() + static_cast<std::ptrdiff_t>(k) * width, 1);
-        std::copy_n(projected.begin(), width * m, ritz.begin());
-        int info = 0;
-        dsyev_("V", "U", &m, ritz.data(), &width, eigenvalues.data(), work.data(), &lwork, &info);
-        if (info)
-            throw std::runtime_error("SelectedCI: projected eigensolve failed");
-        energy_ = eigenvalues[0];
-        cblas_dgemv(CblasColMajor, CblasNoTrans, size, m, 1., basis.data(), size, ritz.data(), 1, 0.,
-                    coefficients_.data(), 1);
-        cblas_dgemv(CblasColMajor, CblasNoTrans, size, m, 1., images.data(), size, ritz.data(), 1, 0., residual.data(),
-                    1);
-        cblas_daxpy(size, -energy_, coefficients_.data(), 1, residual.data(), 1);
-        norm_ = cblas_dnrm2(size, residual.data(), 1);
-        if (norm_ < std::sqrt(tolerance) && (std::abs(energy_ - previous) < tolerance || norm_ < tolerance))
-            return;
-        previous = energy_;
+        // During basis completion, skip the intermediate eigensolves.
+        // Only the final projection includes every selected determinant.
+        if (!completing || m == size)
+        {
+            std::copy_n(projected.begin(), width * m, ritz.begin());
+            int info = 0;
+            dsyev_("V", "U", &m, ritz.data(), &width, eigenvalues.data(), work.data(), &lwork, &info);
+            if (info)
+                throw std::runtime_error("SelectedCI: projected eigensolve failed");
+            energy_ = eigenvalues[0];
+            cblas_dgemv(CblasColMajor, CblasNoTrans, size, m, 1., basis.data(), size, ritz.data(), 1, 0.,
+                        coefficients_.data(), 1);
+            cblas_dgemv(CblasColMajor, CblasNoTrans, size, m, 1., images.data(), size, ritz.data(), 1, 0.,
+                        residual.data(), 1);
+            cblas_daxpy(size, -energy_, coefficients_.data(), 1, residual.data(), 1);
+            norm_ = cblas_dnrm2(size, residual.data(), 1);
+            if (norm_ < std::sqrt(tolerance) && (std::abs(energy_ - previous) < tolerance || norm_ < tolerance))
+            {
+                if (m == size || size > width || size - m > options.max_iter() - iteration - 1)
+                    return;
+                completing = true;
+            }
+            previous = energy_;
+        }
         if (m == limit)
         {
             k = 0;
+            completing = false;
             continue;
         }
-        precondition({residual.data(), coefficients_.size()}, energy_);
+        if (completing)
+        {
+            // A zero residual can belong to an excited symmetry sector. The
+            // least represented determinant has the largest orthogonal component.
+            int pivot = 0;
+            double minimum = 1.;
+            for (int i = 0; i < size; ++i)
+            {
+                const double* row = basis.data() + i;
+                const double weight = cblas_ddot(m, row, size, row, size);
+                if (weight < minimum)
+                {
+                    minimum = weight;
+                    pivot = i;
+                }
+            }
+            std::fill_n(residual.data(), size, 0.);
+            residual[pivot] = 1.;
+        }
+        else
+            precondition({residual.data(), coefficients_.size()}, energy_);
         for (int pass = 0; pass < 2; ++pass)
         {
             for (int j = 0; j < m; ++j)

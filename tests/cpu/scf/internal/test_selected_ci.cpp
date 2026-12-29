@@ -76,6 +76,49 @@ TEST_F(SelectedSpace, ApplyGivesH2ReferenceResidual)
     EXPECT_DOUBLE_EQ(hc[3], 0.18121046201519705);
 }
 
+TEST_F(SelectedSpace, SolveFindsGroundStateOutsideInitialSymmetrySector)
+{
+    // In the selected three orbitals, (0, 1, -1) / sqrt(2) has energy -2.
+    // The initial determinant is orthogonal to the doubly occupied ground
+    // state. The symmetric sector alone gives a converged excited state.
+    h(0, 1) = h(1, 0) = h(0, 2) = h(2, 0) = -0.5;
+    h(1, 2) = h(2, 1) = 2.;
+    method.set_max_iter(9);
+    internal::SelectedSpace space(method, h, g, 1);
+    space.enlarge();
+    ASSERT_EQ(space.coefficients().size(), 9u);
+    space.solve(1e-12);
+    EXPECT_NEAR(space.energy(), -4., 1e-12);
+    EXPECT_LT(space.residual_norm(), 1e-12);
+    EXPECT_LE(space.matvecs(), method.max_iter());
+}
+
+TEST_F(SelectedSpace, SolveKeepsConvergedRootWithinIterationBudget)
+{
+    // With hopping only, each spin occupies a bonding orbital of energy -1.
+    h(0, 1) = h(1, 0) = -1.;
+    method.set_max_iter(3);
+    internal::SelectedSpace space(method, h, g, 1);
+    space.enlarge();
+    ASSERT_EQ(space.coefficients().size(), 4u);
+    space.solve(1e-12);
+    EXPECT_NEAR(space.energy(), -2., 1e-12);
+    EXPECT_LE(space.matvecs(), method.max_iter());
+}
+
+TEST_F(SelectedSpace, SolveAcceptsConvergenceWhenSelectedSpaceExceedsWidth)
+{
+    // The symmetric three-dimensional subspace contains the exact ground state.
+    h(0, 1) = h(1, 0) = -1.;
+    method.set_davidson(3, method.level_shift());
+    internal::SelectedSpace space(method, h, g, 1);
+    space.enlarge();
+    ASSERT_EQ(space.coefficients().size(), 4u);
+    space.solve(1e-12);
+    EXPECT_NEAR(space.energy(), -2., 1e-12);
+    EXPECT_LE(space.matvecs(), method.max_space());
+}
+
 TEST_F(SelectedSpace, PreconditionShiftsDiagonalAndBoundsZeroDenominator)
 {
     h(0, 0) = -1;
