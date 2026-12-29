@@ -316,27 +316,24 @@ void MP2Device::evaluate(const SCFWorkspace& ws, cuda::Frame& frame, cudaStream_
         {
             const int width = std::min(tile_width_, left.oi - i);
             const int rows = width * nv;
-            // C_i^T * ERI -> [i,nu,lambda,sigma]. Each AO pair then
-            // multiplies by the same virtual columns (zero read stride).
-            check_blas(cublasDgemm(blas_, CUBLAS_OP_T, CUBLAS_OP_N, width, n3, n_, &one, left.ci + i * n_, n_, ws.ERI,
-                                   n_, &zero, first_, width));
-            check_blas(cublasDgemmStridedBatched(blas_, CUBLAS_OP_N, CUBLAS_OP_N, width, nv, n_, &one, first_, width,
-                                                 width * n_, left.ci + left.oi * n_, n_, 0, &zero, second_, width, rows,
-                                                 n2));
+            // Contract the leading AO index and append the MO index at each step.
+            // [mu,nu,lambda,sigma] -> [nu,lambda,sigma,i] -> [lambda,sigma,i,a].
+            check_blas(cublasDgemm(blas_, CUBLAS_OP_T, CUBLAS_OP_N, n3, width, n_, &one, ws.ERI, n_, left.ci + i * n_,
+                                   n_, &zero, first_, n3));
+            check_blas(cublasDgemm(blas_, CUBLAS_OP_T, CUBLAS_OP_N, n2 * width, nv, n_, &one, first_, n_,
+                                   left.ci + left.oi * n_, n_, &zero, second_, n2 * width));
             for (int t = k; t < end; ++t)
             {
                 const auto& spin = blocks_[t];
                 const int no = spin.oj - frozen_;
                 const int nb = n_ - spin.oj;
-                // Keep second_[i,a,lambda,sigma] for both right spins.
-                // [i,a,j,sigma] and [i,a,j,b] fit together in first_
-                // because no*(N+nb) <= (N-nb)*(N+nb) <= N^2.
+                // Reuse [lambda,sigma,i,a] across right spins. Both [sigma,i,a,j]
+                // and [i,a,j,b] fit in first_ since no*(N+nb) <= N^2.
                 const int slab = rows * no;
                 double* tile = first_ + slab * n_;
-                check_blas(cublasDgemmStridedBatched(blas_, CUBLAS_OP_N, CUBLAS_OP_N, rows, no, n_, &one, second_, rows,
-                                                     rows * n_, spin.cj + frozen_ * n_, n_, 0, &zero, first_, rows,
-                                                     slab, n_));
-                check_blas(cublasDgemm(blas_, CUBLAS_OP_N, CUBLAS_OP_N, slab, nb, n_, &one, first_, slab,
+                check_blas(cublasDgemm(blas_, CUBLAS_OP_T, CUBLAS_OP_N, n_ * rows, no, n_, &one, second_, n_,
+                                       spin.cj + frozen_ * n_, n_, &zero, first_, n_ * rows));
+                check_blas(cublasDgemm(blas_, CUBLAS_OP_T, CUBLAS_OP_N, slab, nb, n_, &one, first_, n_,
                                        spin.cj + spin.oj * n_, n_, &zero, tile, slab));
                 Terms terms(thrust::counting_iterator<int>(0),
                             EnergyTerm{tile, spin.ei, spin.ej, spin.oj, restricted_, spin.same_spin, i, width, spin.oi,
