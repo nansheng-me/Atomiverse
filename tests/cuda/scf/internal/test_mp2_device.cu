@@ -159,6 +159,43 @@ TEST(MP2Device, EvaluateMatchesDirectFourIndexSum)
     EXPECT_NEAR(input.energy_ev(), 2.0 + got.e_tot * ATV::units::kHartreeInEv, 1e-11);
 }
 
+TEST(MP2Device, EvaluatePreservesFiniteRestrictedEnergyAcrossScales)
+{
+    // Identity orbitals give a single (01|01) = g and denominator -gap.
+    // In exact arithmetic -g^2 / gap is finite even if g^2 or g / gap
+    // cannot be represented in FP64.
+    struct Case
+    {
+        double g, gap, expected;
+    };
+    for (const auto& [g, gap, expected] :
+         {Case{0x1p550, 0x1p550, -0x1p550}, Case{0x1p-550, 0x1p-550, -0x1p-550}, Case{0x1p-40, 0x1p-1070, -0x1p990}})
+    {
+        SCOPED_TRACE(gap);
+        Input input(2, 1);
+        input.coefficients = {1.0, 0.0, 0.0, 1.0};
+        input.eri.assign(16, 0.0);
+        input.eri[5] = input.eri[6] = input.eri[9] = input.eri[10] = g;
+        input.energies = {0.0, 0.5 * gap};
+        ATV_CUDA_CHECK(cudaMemcpyAsync(input.ws.C, input.coefficients.data(),
+                                       input.coefficients.size() * sizeof(double), cudaMemcpyHostToDevice,
+                                       input.stream));
+        ATV_CUDA_CHECK(cudaMemcpyAsync(input.ws.ERI, input.eri.data(), input.eri.size() * sizeof(double),
+                                       cudaMemcpyHostToDevice, input.stream));
+        input.upload_energies();
+        ATV::cuda::scf::internal::MP2Device mp2;
+        mp2.build(input.ws, 0, 1.0, 1.0, 1u << 20, input.frame, input.stream);
+        mp2.begin(input.frame, false, input.stream);
+        input.set_energy(0.0);
+        mp2.evaluate(input.ws, input.frame, input.stream);
+        double reference = 0.0;
+        const auto got = mp2.result(input.stream, reference);
+        EXPECT_DOUBLE_EQ(got.e_corr_os, expected);
+        EXPECT_EQ(got.e_corr_ss, 0.0);
+        EXPECT_DOUBLE_EQ(got.e_tot, expected);
+    }
+}
+
 TEST(MP2Device, EvaluateMatchesCpuUnrestrictedRectangularSpinBlocks)
 {
     using namespace ATV::cpu::scf;

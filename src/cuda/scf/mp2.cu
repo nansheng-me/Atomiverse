@@ -97,8 +97,14 @@ struct EnergyTerm
             const double diff = direct - exchange;
             return {0.0, 0.25 * diff * diff / denom, 0};
         }
-        const double os = direct * direct / denom;
-        return {os, os - direct * exchange / denom, 0};
+        // Form the restricted amplitude once. Squaring the integral first can
+        // overflow or underflow even for a representable energy. Subtract the
+        // exchange integral before multiplication to retain the spin difference.
+        // With a subnormal denominator the amplitude itself can overflow.
+        // Scale by an exact power of two and cancel it in both products.
+        const double scale = -denom < 0x1p-1022 ? 0x1p64 : 1.0;
+        const double amplitude = direct / (denom * scale);
+        return {amplitude * (direct * scale), amplitude * ((direct - exchange) * scale), 0};
     }
 };
 
