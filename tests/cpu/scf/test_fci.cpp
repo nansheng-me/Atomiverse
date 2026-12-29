@@ -1,3 +1,4 @@
+#include <cmath>
 #include <limits>
 #include <utility>
 
@@ -69,6 +70,38 @@ TEST(Fci, CasciEnergyIncludesFrozenCoreAndMatchesFullSpace)
     ints.ERI = {};
     EXPECT_EQ(casci_energy(ints, det, -4.5, 1, 2, &cache).e_casci, result.e_casci);
     EXPECT_EQ(casci_energy(ints, pair, -3., 1, 2, &cache).e_casci, -3.);
+}
+
+TEST(Fci, CasciEnergyPreservesCorrelatedDimerUnderActiveOrbitalRotation)
+{
+    internal::IntegralWorkspace ints;
+    ints.Hcore = {{-10., 0., 0., 0.}, {0., -1., -2., 0.}, {0., -2., -0.5, 0.}, {0., 0., 0., 9.5}};
+    ints.ERI = xt::zeros<double>({4, 4, 4, 4});
+    ints.ERI(0, 0, 0, 0) = 2.;
+    ints.ERI(0, 0, 1, 1) = ints.ERI(1, 1, 0, 0) = 0.5;
+    ints.ERI(0, 0, 2, 2) = ints.ERI(2, 2, 0, 0) = 0.25;
+    ints.ERI(1, 1, 1, 1) = ints.ERI(2, 2, 2, 2) = 15.;
+    ints.V_nuc = 1.;
+
+    // Freezing orbital 0 adds 1 - 20 + 2 = -17 Ha and cancels both active
+    // site energies via 2J. The half-filled Hubbard dimer has t=2, U=15.
+    // Its even singlet block [[0, -4], [-4, 15]] has lowest eigenvalue -1.
+    // The occupied bonding pair contributes -2t + U/2 = 3.5 Ha at RHF.
+    constexpr double reference = -13.5;
+    const double q = 1. / std::sqrt(2.);
+    // The antibonding orbital and an uncoupled spectator are degenerate
+    // virtuals at RHF. Rotating them preserves the reference determinant.
+    for (const auto& [c, s] : {std::pair{1., 0.}, {0.6, 0.8}})
+    {
+        SCOPED_TRACE(c);
+        const RealMatrix orbitals{{1., 0., 0., 0.}, {0., q, c * q, -s * q}, {0., q, -c * q, s * q}, {0., 0., s, c}};
+        const SlaterDeterminant det{orbitals, {-7.25, 5.5, 9.5, 9.5}, {1., 1., 0., 0.}, 2};
+        const auto result = casci_energy(ints, det, reference, 3, 2);
+        EXPECT_EQ(result.ncore, 1);
+        EXPECT_NEAR(result.e_cas, -1., 1e-12);
+        EXPECT_NEAR(result.e_casci, -18., 1e-12);
+        EXPECT_NEAR(result.e_corr, -4.5, 1e-12);
+    }
 }
 
 TEST(Fci, CasciEnergyRejectsInvalidActiveSpaces)
