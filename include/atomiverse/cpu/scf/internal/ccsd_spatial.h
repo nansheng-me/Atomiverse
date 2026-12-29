@@ -44,7 +44,7 @@ struct CcsdSpatialCycle
     /// @param frozen Number of lowest occupied orbitals excluded from correlation.
     /// @param cc2_on When true, the doubles residual is `rccsd.update_amps`
     ///        with `cc.cc2`. When false, the residual is full CCSD.
-    /// @throws std::invalid_argument on open-shell / missing ERI / non-aufbau
+    /// @throws std::invalid_argument on open-shell / missing ERI / nonfinite or non-aufbau
     ///         denominators (no silent fallback). No virtuals is a trivial
     ///         zero-correlation state.
     CcsdSpatialCycle(const internal::IntegralView& ints, const SlaterDeterminant& det, double e_scf_ha,

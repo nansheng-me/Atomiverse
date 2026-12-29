@@ -88,6 +88,10 @@ CcsdSpatialCycle::CcsdSpatialCycle(const internal::IntegralView& ints, const Sla
         for (int a = 0; a < nv; ++a)
         {
             const double d = eo[static_cast<std::size_t>(i)] - ev[static_cast<std::size_t>(a)];
+            // Every T2 denominator is a sum of two T1 denominators, including d + d.
+            // Check the repeated pairs here before an infinite divisor can zero the MP2 guess.
+            if (!std::isfinite(d + d))
+                throw std::invalid_argument("ccsd_energy_spatial: nonfinite amplitude denominator.");
             if (d >= 0.0)
             {
                 throw std::invalid_argument("ccsd_energy_spatial: non-negative T1 denominator; "

@@ -21,6 +21,20 @@ TEST(CcsdSpatialCycle, ConstructorRejectsInvalidFrozenCount)
         EXPECT_THROW(CcsdSpatialCycle(ints.view(), det, 0., 0, false, frozen), std::invalid_argument);
 }
 
+TEST(CcsdSpatialCycle, ConstructorRejectsNonfiniteDenominators)
+{
+    internal::IntegralWorkspace ints;
+    ints.ERI = xt::ones<double>({2, 2, 2, 2});
+    constexpr double max = std::numeric_limits<double>::max();
+    // The singles gap can be finite while its repeated-pair doubles denominator overflows.
+    for (double virtual_energy :
+         {std::numeric_limits<double>::quiet_NaN(), std::numeric_limits<double>::infinity(), max})
+    {
+        SlaterDeterminant det(xt::eye<double>(2), {0., virtual_energy}, {1, 0}, 1);
+        EXPECT_THROW(CcsdSpatialCycle(ints.view(), det, 0., 0), std::invalid_argument);
+    }
+}
+
 TEST(CcsdSpatialCycle, UpdateContractsCC2SinglesAndDoubles)
 {
     internal::IntegralWorkspace ints;
