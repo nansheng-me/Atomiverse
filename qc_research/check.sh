@@ -1,7 +1,7 @@
 #!/bin/bash
 set -eu
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
-py="$HOME/workspaces/default/.venv-rhf/bin/python"
+py="${QC_PYTHON:-python3}"
 cd "$(dirname "$0")"
 "$py" -B -c 'import json,numpy,scipy; a=json.load(open("tasks.json")); assert len({x["slug"] for x in a})==70'
 if [ "$#" -gt 0 ]; then
