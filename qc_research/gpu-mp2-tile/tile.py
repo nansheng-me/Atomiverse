@@ -1,6 +1,7 @@
 """CPU model of an occupied-tiled, real, all-electron UMP2 transform."""
 
 from dataclasses import dataclass
+from fractions import Fraction
 from math import fsum, isfinite
 from operator import index
 
@@ -100,7 +101,35 @@ def _extent(buffer, view):
     return offset, offset + view.nbytes
 
 
+def _range_terms(g, left, right, same):
+    """Stream exceptional tiles without squaring or dividing in binary64."""
+    ei, ea = left
+    ej, eb = right
+    exact = Fraction.from_float
+    for i, a, j, b in np.ndindex(g.shape):
+        gap = (exact(ei[i]) - exact(ea[a])) + (exact(ej[j]) - exact(eb[b]))
+        if gap >= 0:
+            raise ValueError("Expected strictly negative MP2 denominators")
+        value = exact(g[i, a, j, b])
+        if same:
+            value = (value - exact(g[i, b, j, a])) / 2
+        yield float(value * value / gap)
+
+
 def _reduce(g, workspace, left, right, same):
+    # Retry only when an intermediate exceeds the normal FP64 range.
+    # Neither source integrals nor orbital energies alias the scratch planes.
+    try:
+        with np.errstate(under="raise", over="raise", invalid="raise", divide="raise"):
+            return _reduce_fast(g, workspace, left, right, same)
+    except FloatingPointError:
+        try:
+            return fsum(_range_terms(g, left, right, same))
+        except OverflowError as exc:
+            raise FloatingPointError("Nonfinite UMP2 energy") from exc
+
+
+def _reduce_fast(g, workspace, left, right, same):
     # The last GEMM has consumed the slab. Reuse two of its N planes,
     # streaming one right virtual at a time with a strided exchange read.
     denominator, term = workspace[..., 0], workspace[..., 1]

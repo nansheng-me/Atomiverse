@@ -111,3 +111,15 @@ export PYSCF_TMPDIR="$TMPDIR" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_T
 source <(grep '^py=' qc_research/check.sh)
 "$py" -B qc_research/gpu-mp2-tile/pin.py > qc_research/gpu-mp2-tile/oracle.jsonl
 ```
+
+### Binary64 range checks
+
+The ordinary reduction keeps the two scratch planes above. If NumPy reports
+an arithmetic exception, the CPU model replays just that occupied tile from
+its original FP64 integrals and energies. It evaluates each spin-weighted
+quotient as a rational number before converting to binary64 and using
+`math.fsum`. This avoids losing finite terms to a premature square or gap
+overflow. It does not recover data lost in the preceding AO transform, or
+terms whose final weighted value rounds to zero. The scalar fallback can
+be slower and is outside the modeled device storage. The CUDA kernel is
+unchanged.
