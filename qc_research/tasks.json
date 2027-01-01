@@ -1,0 +1,492 @@
+[
+  {
+    "area": "MP2",
+    "slug": "mp2-denominator",
+    "title": "Validate restricted MP2 denominators under near degeneracy and reject zero gaps",
+    "kind": "capability",
+    "acceptance": "Validate restricted MP2 denominators under near degeneracy and reject zero gaps. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "MP2",
+    "slug": "mp2-spin",
+    "title": "Reconstruct OS and SS energies separately against independent spin orbital sums",
+    "kind": "capability",
+    "acceptance": "Reconstruct OS and SS energies separately against independent spin orbital sums. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "MP2",
+    "slug": "mp2-ri-metric",
+    "title": "Check rank truncation of a nearly singular auxiliary Coulomb metric",
+    "kind": "capability",
+    "acceptance": "Check rank truncation of a nearly singular auxiliary Coulomb metric. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "MP2",
+    "slug": "mp2-ri-fit",
+    "title": "Compare RI pair reconstruction against full rank synthetic ERIs",
+    "kind": "capability",
+    "acceptance": "Compare RI pair reconstruction against full rank synthetic ERIs. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "MP2",
+    "slug": "mp2-freeze",
+    "title": "Test frozen core index remapping under occupied permutations",
+    "kind": "capability",
+    "acceptance": "Test frozen core index remapping under occupied permutations. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "MP2",
+    "slug": "mp2-scs",
+    "title": "Check independent spin scaling and unscaled limiting cases",
+    "kind": "capability",
+    "acceptance": "Check independent spin scaling and unscaled limiting cases. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "MP2",
+    "slug": "mp2-gradient",
+    "title": "Compare analytic correlation gradients with a two step finite difference reference",
+    "kind": "capability",
+    "acceptance": "Compare analytic correlation gradients with a two step finite difference reference. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "MP2",
+    "slug": "mp2-unrestricted",
+    "title": "Validate open shell mixed spin energy on asymmetric occupation counts",
+    "kind": "capability",
+    "acceptance": "Validate open shell mixed spin energy on asymmetric occupation counts. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "CC",
+    "slug": "cc-finite",
+    "title": "Check nonfinite singles and doubles denominators before amplitude updates",
+    "kind": "capability",
+    "acceptance": "Check nonfinite singles and doubles denominators before amplitude updates. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "CC",
+    "slug": "cc-residual",
+    "title": "Add dimensionless projected residual diagnostics for false CCSD convergence",
+    "kind": "capability",
+    "acceptance": "Add dimensionless projected residual diagnostics for false CCSD convergence. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "CC",
+    "slug": "cc-offset",
+    "title": "Test common interaction offset invariance on an exactly soluble pair",
+    "kind": "capability",
+    "acceptance": "Test common interaction offset invariance on an exactly soluble pair. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "CC",
+    "slug": "cc-diis",
+    "title": "Test DIIS fallback for linearly dependent residuals",
+    "kind": "capability",
+    "acceptance": "Test DIIS fallback for linearly dependent residuals. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "CC",
+    "slug": "cc-cc2",
+    "title": "Validate restricted CC2 singles update against explicit small tensors",
+    "kind": "capability",
+    "acceptance": "Validate restricted CC2 singles update against explicit small tensors. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "CC",
+    "slug": "cc-antisym",
+    "title": "Check doubles exchange antisymmetry under orbital permutations",
+    "kind": "capability",
+    "acceptance": "Check doubles exchange antisymmetry under orbital permutations. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "CC",
+    "slug": "cc-size",
+    "title": "Check disconnected fragment energy additivity in a tiny CC model",
+    "kind": "capability",
+    "acceptance": "Check disconnected fragment energy additivity in a tiny CC model. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "CC",
+    "slug": "cc-triples",
+    "title": "Validate triples permutation multiplicities against exhaustive enumeration",
+    "kind": "capability",
+    "acceptance": "Validate triples permutation multiplicities against exhaustive enumeration. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "CC",
+    "slug": "cc-lambda",
+    "title": "Check adjoint Jacobian action by a bilinear identity",
+    "kind": "capability",
+    "acceptance": "Check adjoint Jacobian action by a bilinear identity. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "CC",
+    "slug": "cc-eom",
+    "title": "Check IP-EOM left and right eigenvector normalization on a small known matrix",
+    "kind": "capability",
+    "acceptance": "Check IP-EOM left and right eigenvector normalization on a small known matrix. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "CAS",
+    "slug": "cas-seed",
+    "title": "Reproduce disconnected two electron selected CI seed failure and compare dense ground state",
+    "kind": "capability",
+    "acceptance": "Reproduce disconnected two electron selected CI seed failure and compare dense ground state. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "CAS",
+    "slug": "cas-sector",
+    "title": "Check a zero residual wrong symmetry root with a budgeted Davidson projection",
+    "kind": "capability",
+    "acceptance": "Check a zero residual wrong symmetry root with a budgeted Davidson projection. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "CAS",
+    "slug": "cas-selection",
+    "title": "Compare screening thresholds and recovered determinant weights",
+    "kind": "capability",
+    "acceptance": "Compare screening thresholds and recovered determinant weights. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "CAS",
+    "slug": "cas-rotation",
+    "title": "Validate frozen core CASCI invariance under active orbital rotation",
+    "kind": "capability",
+    "acceptance": "Validate frozen core CASCI invariance under active orbital rotation. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "CAS",
+    "slug": "cas-state-average",
+    "title": "Check normalized state averaged densities against pure root limits",
+    "kind": "capability",
+    "acceptance": "Check normalized state averaged densities against pure root limits. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "CAS",
+    "slug": "cas-curvature",
+    "title": "Distinguish an orbital saddle from a minimum using directional curvature",
+    "kind": "capability",
+    "acceptance": "Distinguish an orbital saddle from a minimum using directional curvature. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "CAS",
+    "slug": "cas-escape",
+    "title": "Test paired negative curvature restarts and accepted energy decrease",
+    "kind": "capability",
+    "acceptance": "Test paired negative curvature restarts and accepted energy decrease. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "CAS",
+    "slug": "cas-rdm",
+    "title": "Verify spin summed 2RDM contraction and particle count",
+    "kind": "capability",
+    "acceptance": "Verify spin summed 2RDM contraction and particle count. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "CAS",
+    "slug": "cas-schmidt",
+    "title": "Check Schmidt ranks and discarded weight against dense SVD",
+    "kind": "capability",
+    "acceptance": "Check Schmidt ranks and discarded weight against dense SVD. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "CAS",
+    "slug": "cas-canonical",
+    "title": "Test mixed canonical MPS gauge and norm preservation",
+    "kind": "capability",
+    "acceptance": "Test mixed canonical MPS gauge and norm preservation. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "CAS",
+    "slug": "cas-sweep",
+    "title": "Validate two site energy minimization against exact four site reference",
+    "kind": "capability",
+    "acceptance": "Validate two site energy minimization against exact four site reference. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "CAS",
+    "slug": "cas-entropy",
+    "title": "Cross-check bipartite entanglement entropy for product and maximally entangled states",
+    "kind": "capability",
+    "acceptance": "Cross-check bipartite entanglement entropy for product and maximally entangled states. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "GW",
+    "slug": "gw-pw-export",
+    "title": "Certify PW band export using norm and Hamiltonian residual checks",
+    "kind": "capability",
+    "acceptance": "Certify PW band export using norm and Hamiltonian residual checks. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "GW",
+    "slug": "gw-kmesh",
+    "title": "Map k plus q to a periodic mesh including reciprocal lattice wrapping",
+    "kind": "capability",
+    "acceptance": "Map k plus q to a periodic mesh including reciprocal lattice wrapping. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "GW",
+    "slug": "gw-pair-density",
+    "title": "Validate complex transition densities by direct reciprocal convolution and FFT",
+    "kind": "capability",
+    "acceptance": "Validate complex transition densities by direct reciprocal convolution and FFT. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "GW",
+    "slug": "gw-coulomb3d",
+    "title": "Separate bulk long wavelength Coulomb head from regular reciprocal terms",
+    "kind": "capability",
+    "acceptance": "Separate bulk long wavelength Coulomb head from regular reciprocal terms. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "GW",
+    "slug": "gw-slab",
+    "title": "Validate half cell truncation in a neutral slab with vacuum convergence",
+    "kind": "capability",
+    "acceptance": "Validate half cell truncation in a neutral slab with vacuum convergence. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "GW",
+    "slug": "gw-rpa",
+    "title": "Check finite q polarizability against an explicit transition sum",
+    "kind": "capability",
+    "acceptance": "Check finite q polarizability against an explicit transition sum. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "GW",
+    "slug": "gw-screen",
+    "title": "Verify static screened interaction through independent Dyson inversion",
+    "kind": "capability",
+    "acceptance": "Verify static screened interaction through independent Dyson inversion. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "GW",
+    "slug": "gw-frequency",
+    "title": "Validate imaginary frequency quadrature against a known pole model",
+    "kind": "capability",
+    "acceptance": "Validate imaginary frequency quadrature against a known pole model. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "GW",
+    "slug": "gw-roots",
+    "title": "Detect ambiguous quasiparticle roots using spectral weight and moment sum rules",
+    "kind": "capability",
+    "acceptance": "Detect ambiguous quasiparticle roots using spectral weight and moment sum rules. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "GW",
+    "slug": "gw-convergence",
+    "title": "Report band and cutoff sensitivity with low weight warnings on Si fixtures",
+    "kind": "capability",
+    "acceptance": "Report band and cutoff sensitivity with low weight warnings on Si fixtures. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "BSE",
+    "slug": "bse-basis",
+    "title": "Build occupied empty k indexed transition mapping with inverse checks",
+    "kind": "capability",
+    "acceptance": "Build occupied empty k indexed transition mapping with inverse checks. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "BSE",
+    "slug": "bse-singlet",
+    "title": "Validate singlet direct and exchange spin factors against spin orbital matrices",
+    "kind": "capability",
+    "acceptance": "Validate singlet direct and exchange spin factors against spin orbital matrices. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "BSE",
+    "slug": "bse-triplet",
+    "title": "Check triplet exchange cancellation and degenerate multiplets",
+    "kind": "capability",
+    "acceptance": "Check triplet exchange cancellation and degenerate multiplets. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "BSE",
+    "slug": "bse-k-direct",
+    "title": "Verify Hermitian finite momentum screened direct kernel on a tiny mesh",
+    "kind": "capability",
+    "acceptance": "Verify Hermitian finite momentum screened direct kernel on a tiny mesh. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "BSE",
+    "slug": "bse-matrix-free",
+    "title": "Compare blocked implicit TDA action with dense reference for complex orbitals",
+    "kind": "capability",
+    "acceptance": "Compare blocked implicit TDA action with dense reference for complex orbitals. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "BSE",
+    "slug": "bse-krylov",
+    "title": "Check clustered eigenpairs with residuals and subspace projectors",
+    "kind": "capability",
+    "acceptance": "Check clustered eigenpairs with residuals and subspace projectors. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "BSE",
+    "slug": "bse-oscillator",
+    "title": "Test polarization resolved oscillator strength invariance inside degenerate manifolds",
+    "kind": "capability",
+    "acceptance": "Test polarization resolved oscillator strength invariance inside degenerate manifolds. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "BSE",
+    "slug": "bse-full",
+    "title": "Validate full resonant antiresonant BSE roots and zero coupling TDA limit",
+    "kind": "capability",
+    "acceptance": "Validate full resonant antiresonant BSE roots and zero coupling TDA limit. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "DMFT",
+    "slug": "dmft-projector",
+    "title": "Check orthonormal bond centered projections and singular value diagnostics on Si",
+    "kind": "capability",
+    "acceptance": "Check orthonormal bond centered projections and singular value diagnostics on Si. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "DMFT",
+    "slug": "dmft-local",
+    "title": "Compare weighted local Green function trace to explicit k resolved pole sums",
+    "kind": "capability",
+    "acceptance": "Compare weighted local Green function trace to explicit k resolved pole sums. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "DMFT",
+    "slug": "dmft-weiss",
+    "title": "Verify Weiss bath update with noncommuting matrix self energy",
+    "kind": "capability",
+    "acceptance": "Verify Weiss bath update with noncommuting matrix self energy. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "DMFT",
+    "slug": "dmft-ed",
+    "title": "Check finite bath Anderson ED Green function in atomic and free limits",
+    "kind": "capability",
+    "acceptance": "Check finite bath Anderson ED Green function in atomic and free limits. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "DMFT",
+    "slug": "dmft-moments",
+    "title": "Check high frequency moments and Matsubara causality",
+    "kind": "capability",
+    "acceptance": "Check high frequency moments and Matsubara causality. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "DMFT",
+    "slug": "dmft-double-count",
+    "title": "Validate spin resolved fully localized limit shifts on integer fillings",
+    "kind": "capability",
+    "acceptance": "Validate spin resolved fully localized limit shifts on integer fillings. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "GPU",
+    "slug": "gpu-mp2-layout",
+    "title": "Test rotated GEMM layout against explicit four index transforms",
+    "kind": "capability",
+    "acceptance": "Test rotated GEMM layout against explicit four index transforms. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "GPU",
+    "slug": "gpu-mp2-tile",
+    "title": "Check asymmetric unrestricted tail tile boundaries and memory budget",
+    "kind": "capability",
+    "acceptance": "Check asymmetric unrestricted tail tile boundaries and memory budget. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "GPU",
+    "slug": "gpu-ccsd-pack",
+    "title": "Validate packed CC doubles indexing against full tensors",
+    "kind": "capability",
+    "acceptance": "Validate packed CC doubles indexing against full tensors. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "GPU",
+    "slug": "gpu-pw-fft",
+    "title": "Check complex PW FFT scatter gather layout and normalization",
+    "kind": "capability",
+    "acceptance": "Check complex PW FFT scatter gather layout and normalization. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "GPU",
+    "slug": "gpu-gw-batch",
+    "title": "Check batched frequency screening layout against scalar loops",
+    "kind": "capability",
+    "acceptance": "Check batched frequency screening layout against scalar loops. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "GPU",
+    "slug": "gpu-bse-block",
+    "title": "Test device memory tiling plan for electron hole matrix vector products",
+    "kind": "capability",
+    "acceptance": "Test device memory tiling plan for electron hole matrix vector products. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "GPU",
+    "slug": "gpu-dmrg-batch",
+    "title": "Verify variable shape block SVD batch packing and sector offsets",
+    "kind": "capability",
+    "acceptance": "Verify variable shape block SVD batch packing and sector offsets. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "GPU",
+    "slug": "gpu-precision",
+    "title": "Design cancellation stress cases and compare FP32 to FP64 reference",
+    "kind": "capability",
+    "acceptance": "Design cancellation stress cases and compare FP32 to FP64 reference. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "SPEC",
+    "slug": "spec-ir",
+    "title": "Check mass weighted dipole derivatives and translation sum rules",
+    "kind": "capability",
+    "acceptance": "Check mass weighted dipole derivatives and translation sum rules. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "SPEC",
+    "slug": "spec-raman",
+    "title": "Validate isotropic and anisotropic Raman invariants under rotations",
+    "kind": "capability",
+    "acceptance": "Validate isotropic and anisotropic Raman invariants under rotations. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "SPEC",
+    "slug": "spec-isotopes",
+    "title": "Check mass substitution and mode matching for H2O and D2O",
+    "kind": "capability",
+    "acceptance": "Check mass substitution and mode matching for H2O and D2O. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "SPEC",
+    "slug": "spec-width",
+    "title": "Check integrated Gaussian and Lorentzian line areas on finite windows",
+    "kind": "capability",
+    "acceptance": "Check integrated Gaussian and Lorentzian line areas on finite windows. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "SPEC",
+    "slug": "spec-phonon",
+    "title": "Validate acoustic sum rule projection on a tiny force constant matrix",
+    "kind": "capability",
+    "acceptance": "Validate acoustic sum rule projection on a tiny force constant matrix. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "SPEC",
+    "slug": "spec-dielectric",
+    "title": "Check dielectric loss sign and Kramers Kronig relation for damped oscillator",
+    "kind": "capability",
+    "acceptance": "Check dielectric loss sign and Kramers Kronig relation for damped oscillator. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "SPEC",
+    "slug": "spec-optics",
+    "title": "Distinguish dark low BSE roots from bright transitions in an absorption fixture",
+    "kind": "capability",
+    "acceptance": "Distinguish dark low BSE roots from bright transitions in an absorption fixture. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  },
+  {
+    "area": "SPEC",
+    "slug": "spec-units",
+    "title": "Validate Hartree eV wavenumber conversions and provenance in exported spectra",
+    "kind": "capability",
+    "acceptance": "Validate Hartree eV wavenumber conversions and provenance in exported spectra. Add an executable independent reference and a failing negative control with explicit tolerances. State scope and limitations. CPU only, no invented GPU measurements."
+  }
+]
